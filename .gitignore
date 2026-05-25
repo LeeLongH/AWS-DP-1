@@ -1,0 +1,4 @@
+airflow/dags/_pycache__/
+airflow/logs/
+airflow/plugins/
+*.csv
