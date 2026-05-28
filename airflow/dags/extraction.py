@@ -104,6 +104,14 @@ def trigger_glue_job(job_name):
     boto3_session = session.get_session(region_name='eu-north-1')
         
     client = boto3_session.client('glue')
+
+    sts = boto3_session.client('sts')
+    print(sts.get_caller_identity())
+    print("Using job:", job_name)
+    print(f"Job name repr: {repr(job_name)}")
+    response = client.get_job(JobName=job_name)
+    print(response)
+
     client.start_job_run(JobName=job_name)
 
 
@@ -129,7 +137,7 @@ with dag:
     trigger_glue_task = PythonOperator(
         task_id='trigger_glue_job',
         python_callable=trigger_glue_job,
-        op_kwargs={'job_name': 'enem-glue-job'},
+        op_kwargs={'job_name': 'Spark-jobName'},
     )
 
     download_task >> trigger_glue_task
